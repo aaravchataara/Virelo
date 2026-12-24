@@ -1,0 +1,46 @@
+[
+  {
+    "id": "shampoo",
+    "name": "Botanical Shampoo",
+    "category": "Hair care",
+    "description": "A proposed everyday shampoo in a paper-based bottle.",
+    "price": 349,
+    "stock": 25,
+    "color": "#b99b70",
+    "accent": "#173d32",
+    "notes": "Personal care · concept formula"
+  },
+  {
+    "id": "conditioner",
+    "name": "Daily Conditioner",
+    "category": "Hair care",
+    "description": "A proposed conditioner for an everyday hair care routine.",
+    "price": 379,
+    "stock": 18,
+    "color": "#d4c6a7",
+    "accent": "#375747",
+    "notes": "Personal care · concept formula"
+  },
+  {
+    "id": "body-wash",
+    "name": "Body Wash",
+    "category": "Body care",
+    "description": "A proposed body wash in a paper-based bottle.",
+    "price": 299,
+    "stock": 8,
+    "color": "#a5b59b",
+    "accent": "#173d32",
+    "notes": "Personal care · concept formula"
+  },
+  {
+    "id": "hand-wash",
+    "name": "Hand Wash",
+    "category": "Body care",
+    "description": "A proposed hand wash for everyday use.",
+    "price": 249,
+    "stock": 12,
+    "color": "#c9a88c",
+    "accent": "#533c30",
+    "notes": "Personal care · concept formula"
+  }
+]
