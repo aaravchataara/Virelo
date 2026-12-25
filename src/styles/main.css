@@ -52,3 +52,151 @@
  .catalogue .products{display:block!important}
  .catalogue article{break-inside:avoid}
 }
+
+/* VIRELO PREMIUM UI — V11 */
+
+:root {
+  --green: #173d32;
+  --ivory: #f7f4eb;
+  --line: #d5dccf;
+  --shadow: 0 12px 36px rgba(23,61,50,.10);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  background: rgba(247,244,235,.88);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 2px 18px rgba(23,61,50,.04);
+}
+
+.nav {
+  max-width: 1800px;
+  margin: auto;
+}
+
+nav a {
+  transition: color .2s ease;
+}
+
+nav a:hover {
+  color: #66866d;
+}
+
+.hero {
+  background: linear-gradient(135deg,#f7f4eb,#e3eadc);
+}
+
+.hero-art {
+  background: radial-gradient(
+    ellipse at 55% 38%,
+    #e9f0d9 0%,
+    #c3d4b8 48%,
+    #9fb69a 100%
+  );
+}
+
+.hero-copy .eyebrow {
+  background: #e2e9d9;
+  border: 1px solid #cbd8c4;
+  padding: 8px 14px;
+  border-radius: 40px;
+}
+
+.primary, .outline {
+  transition: transform .22s ease,
+    box-shadow .22s ease,
+    background .22s ease;
+}
+
+.primary {
+  box-shadow: 0 5px 15px rgba(23,61,50,.15);
+}
+
+.primary:hover, .outline:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.product-art {
+  border-radius: 18px;
+  border: 1px solid rgba(23,61,50,.08);
+}
+
+.product-card {
+  transition: transform .25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card .tag {
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.5);
+}
+
+.product-meta h3 {
+  letter-spacing: -.025em;
+}
+
+.pro-explorer, .explorer {
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.modal {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+
+.drawer {
+  box-shadow: -12px 0 48px rgba(23,61,50,.16);
+}
+
+.overlay {
+  backdrop-filter: blur(4px);
+}
+
+input, select, textarea {
+  border-radius: 12px;
+}
+
+.summary, .cup-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+footer {
+  background: linear-gradient(145deg,#173d32,#102b22);
+}
+
+@media(max-width:700px) {
+  .nav {
+    padding: 0 4vw;
+    gap: 8px;
+  }
+  .hero-copy {
+    padding: 28px 6vw 22px;
+  }
+  .product-art {
+    border-radius: 14px;
+  }
+  .section {
+    padding: 36px 5vw;
+  }
+  .modal {
+    border-radius: 20px;
+  }
+  .drawer {
+    width: 100%;
+  }
+}
+
