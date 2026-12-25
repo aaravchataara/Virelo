@@ -23,6 +23,38 @@ const server=createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  try{
  if(req.method==='GET'&&path==='/api/products')return send(res,200,list())
+ if(path==='/api/business/inventory'){
+  const token=process.env.VIRELO_ADMIN_TOKEN
+  if(!token)return send(res,503,{error:'Owner dashboard not configured'})
+  if(req.headers.authorization!==`Bearer ${token}`)return send(res,401,{error:'Owner access required'})
+  if(req.method==='GET')return send(res,200,db.prepare('SELECT data FROM products ORDER BY rowid').all().map(r=>JSON.parse(r.data)))
+  if(req.method==='POST'){
+   let body='';for await(const chunk of req){body+=chunk;if(body.length>2000)return send(res,413,{error:'Too large'})}
+   let v;try{v=JSON.parse(body)}catch{return send(res,400,{error:'Invalid JSON'})}
+   if(!v||typeof v.id!=='string'||!Number.isInteger(v.stock)||v.stock<0||v.stock>1000000||typeof v.price!=='number'||!Number.isFinite(v.price)||v.price<0||v.price>10000000||typeof v.active!=='boolean')return send(res,400,{error:'Invalid inventory values'})
+   const row=db.prepare('SELECT data FROM products WHERE id=?').get(v.id);if(!row)return send(res,404,{error:'Product not found'})
+   const p={...JSON.parse(row.data),stock:v.stock,price:v.price,active:v.active}
+   db.prepare('UPDATE products SET data=? WHERE id=?').run(JSON.stringify(p),v.id);return send(res,200,p)
+  }
+  return send(res,405,{error:'Method not allowed'})
+ }
+ if(path==='/api/business/leads' || path.startsWith('/api/business/leads/')){
+  const token=process.env.VIRELO_ADMIN_TOKEN
+  if(!token)return send(res,503,{error:'Lead dashboard not configured'})
+  if(req.headers.authorization!==`Bearer ${token}`)return send(res,401,{error:'Admin access required'})
+  if(req.method==='GET'&&path==='/api/business/leads'){
+   const rows=db.prepare('SELECT reference,created,kind,status,data FROM enquiries ORDER BY created DESC LIMIT 500').all().map(r=>({...r,data:JSON.parse(r.data)}))
+   return send(res,200,rows)
+  }
+  if(req.method==='POST'&&path.startsWith('/api/business/leads/')){
+   const ref=path.split('/').pop();let body='';for await(const chunk of req){body+=chunk;if(body.length>1000)return send(res,413,{error:'Too large'})}
+   let value;try{value=JSON.parse(body).status}catch{return send(res,400,{error:'Invalid status'})}
+   if(!['new','contacted','quoted','closed'].includes(value))return send(res,400,{error:'Invalid status'})
+   const result=db.prepare('UPDATE enquiries SET status=? WHERE reference=?').run(value,ref)
+   return send(res,result.changes?200:404,{status:value})
+  }
+  return send(res,404,{error:'Not found'})
+ }
  if(req.method==='GET'&&path==='/api/health')return send(res,200,{status:'online'})
  if(req.method==='POST'&&path==='/api/enquiries'){
   let body='';for await(const chunk of req){body+=chunk;if(body.length>16000)return send(res,413,{error:'Enquiry too large'})}
